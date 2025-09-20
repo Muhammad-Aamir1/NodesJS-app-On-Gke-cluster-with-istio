@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: echo-v2
+  namespace: demo
+  labels:
+    app: echo
+    version: v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: echo
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: echo
+        version: v2
+    spec:
+      containers:
+      - name: echo-app
+        image: gcr.io/<PROJECT_ID>/echo-app:v2
+        ports:
+        - containerPort: 8080

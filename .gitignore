@@ -1,0 +1,10 @@
+# Node/JS
+node_modules/
+# Logs
+logs
+*.log
+npm-debug.log*
+# Kubernetes
+.kube/
+# macOS
+.DS_Store

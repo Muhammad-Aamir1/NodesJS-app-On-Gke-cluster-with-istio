@@ -1,0 +1,21 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: echo-fault
+  namespace: demo
+spec:
+  hosts:
+  - echo
+  http:
+  - match:
+    - uri:
+        prefix: "/fault"
+    fault:
+      abort:
+        httpStatus: 500
+        percentage:
+          value: 50
+    route:
+    - destination:
+        host: echo
+        subset: v1

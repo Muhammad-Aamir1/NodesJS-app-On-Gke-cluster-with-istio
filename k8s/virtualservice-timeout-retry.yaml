@@ -1,0 +1,21 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: echo-timeout-retry
+  namespace: demo
+spec:
+  hosts:
+  - echo
+  http:
+  - match:
+    - uri:
+        prefix: "/timeout"
+    route:
+    - destination:
+        host: echo
+        subset: v1
+    timeout: 3s
+    retries:
+      attempts: 3
+      perTryTimeout: 1s
+      retryOn: gateway-error,connect-failure,refused-stream

@@ -1,0 +1,3 @@
+# If you prefer manual injection, leave this empty. The namespace label above enables automatic injection.
+# This file is a placeholder to demonstrate alternate manual injection commands.
+# Example: kubectl label namespace demo istio-injection=enabled --overwrite
